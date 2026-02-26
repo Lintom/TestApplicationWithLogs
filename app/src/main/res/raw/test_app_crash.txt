@@ -1,0 +1,21 @@
+test_app_crash
+
+2026-02-26 21:11:00.990 11732-11754 Gralloc4                com...atrix.testapplicationwithlogs  I  mapper 4.x is not supported
+2026-02-26 21:11:01.039 11732-11754 HostConnection          com...atrix.testapplicationwithlogs  D  createUnique: call
+2026-02-26 21:11:01.039 11732-11754 HostConnection          com...atrix.testapplicationwithlogs  D  HostConnection::get() New Host Connection established 0xb4000077a064de90, tid 11754
+2026-02-26 21:11:01.040 11732-11754 goldfish-address-space  com...atrix.testapplicationwithlogs  D  allocate: Ask for block of size 0x100
+2026-02-26 21:11:01.040 11732-11754 goldfish-address-space  com...atrix.testapplicationwithlogs  D  allocate: ioctl allocate returned offset 0x1f7ff8000 size 0x8000
+2026-02-26 21:11:01.054 11732-11754 HostConnection          com...atrix.testapplicationwithlogs  D  HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_native_sync_v3 ANDROID_EMU_native_sync_v4 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+2026-02-26 21:11:02.754 11732-11748 System                  com...atrix.testapplicationwithlogs  W  A resource failed to call close. 
+2026-02-26 21:11:03.964 11732-11758 AndroidRuntime          com...atrix.testapplicationwithlogs  E  FATAL EXCEPTION: DefaultDispatcher-worker-2
+Process: com.evraz.matrix.testapplicationwithlogs, PID: 11732
+java.lang.ArithmeticException: divide by zero
+	at com.evraz.matrix.testapplicationwithlogs.MainActivity.testCrash(MainActivity.kt:62)
+	at com.evraz.matrix.testapplicationwithlogs.MainActivity.access$testCrash(MainActivity.kt:14)
+	at com.evraz.matrix.testapplicationwithlogs.MainActivity$onCreate$2.invokeSuspend(MainActivity.kt:30)
+	......
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [StandaloneCoroutine{Cancelling}@e360aac, Dispatchers.IO]
+2026-02-26 21:11:03.998 11732-11732 MainActivity            com...atrix.testapplicationwithlogs  D  onPause()
+2026-02-26 21:11:04.108 11732-11732 MainActivity            com...atrix.testapplicationwithlogs  D  onStop()
+2026-02-26 21:11:04.112 11732-11732 MainActivity            com...atrix.testapplicationwithlogs  D  onDestroy()
+2026-02-26 21:11:06.573 11732-11770 ProfileInstaller        com...atrix.testapplicationwithlogs  D  Installing profile for com.evraz.matrix.testapplicationwithlogs

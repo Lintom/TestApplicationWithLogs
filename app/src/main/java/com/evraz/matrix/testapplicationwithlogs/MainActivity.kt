@@ -6,6 +6,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private val TAG = MainActivity::class.simpleName
@@ -19,6 +23,11 @@ class MainActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+        CoroutineScope(Dispatchers.IO).launch {
+            delay(3000)
+            testCrash()
         }
     }
 
@@ -45,5 +54,12 @@ class MainActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         Log.d(TAG,"onDestroy()")
+    }
+
+    private fun testCrash() {
+        var firstIntValue: Int = 10
+        var secondIndValue: Int = 0
+        var divisionResult = firstIntValue / secondIndValue
+        Log.d(TAG,"divisionResult $divisionResult")
     }
 }
